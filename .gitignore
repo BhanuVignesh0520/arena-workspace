@@ -1,0 +1,8 @@
+# private to this computer: the window's browser profile, logs, session key
+.run/
+# your own settings (account, folders); the app writes a new one by itself
+settings.json
+.env
+__pycache__/
+*.pyc
+*.log

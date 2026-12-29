@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Arena Workspace</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><path fill='%23141c1d' d='M0 0h16v16H0z'/><path fill='%23dca744' d='M3 3h10v4H3zM7 7h2v6H7z'/></svg>">
+<link rel="stylesheet" href="/web/app.css">
+</head>
+<body>
+<header id="top">
+  <button id="filmbtn" aria-haspopup="menu" aria-expanded="false"><span id="filmname">Arena</span><svg viewBox="0 0 10 6" width="10" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+  <nav id="tabs" aria-label="Sections"></nav>
+  <div id="work" aria-live="polite"></div>
+</header>
+<main id="main">
+  <section id="chat" aria-label="Chat with Claude">
+    <div id="notes"></div>
+    <div id="log"></div>
+    <form id="composer">
+      <div id="about"></div>
+      <textarea id="msg" rows="3" aria-label="Message to Claude"></textarea>
+      <div class="row"><button type="button" class="small" id="attach">Attach script PDF</button><button type="button" class="quiet" id="fresh">New conversation</button><span class="grow"></span><button type="button" id="stop" class="danger" hidden>Stop</button><button type="submit" class="gold" id="send">Send</button></div>
+    </form>
+  </section>
+  <div id="split" role="separator" aria-orientation="vertical" aria-label="Resize chat"></div>
+  <section id="page"></section>
+</main>
+<div id="menu" role="menu" hidden></div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<input type="file" id="pick" hidden>
+<script src="/web/app.js"></script>
+</body>
+</html>
