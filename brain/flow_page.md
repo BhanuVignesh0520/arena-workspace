@@ -1,4 +1,4 @@
-# Google Flow from Brave (Claude in Chrome), proven on V06 (2026-11-25)
+# Google Flow from Brave (Claude in Chrome)
 
 Account: the one named in flow_mocap.md. The /u/N index shifts, so check the account button rather than assume it.
 
@@ -12,7 +12,7 @@ The Brave renderer often refuses `Page.captureScreenshot` (30 s timeout). Everyt
 - Don't click Flow's own "Upload" menu item: it opens a native file dialog.
 
 ## New project
-1. Navigate to `https://flow.google.com/u/1/`.
+1. Navigate to `https://flow.google.com/`.
 2. Click "New project" (centre of the screen, ~(768,660)).
 3. Rename: triple-click the title, type the name, press Return.
 
@@ -82,7 +82,7 @@ The prompt box text starting with "cancel swap_horiz End" means the start frame 
 [...document.querySelectorAll('[role=group]')].filter(g=>g.offsetParent).slice(0,20).map(g=>(g.getAttribute('aria-label')||'').slice(0,40)+' :: '+g.innerText.replace(/\n/g,' ').slice(0,90))
 ```
 - "Failed / Audio generation failed": reword the audio line. Don't ask for "no voice"; ask for ambience or a short line instead.
-- "Prominent people" is a false flag: reword, e.g. "the hairstylist in the start frame, an everyday salon owner".
+- "Prominent people" is a false flag: describe the person as an everyday, invented character.
 
 ## Downloading
 ```js
@@ -91,7 +91,7 @@ window.__dlTile=async(idx,q)=>{ const t=[...document.querySelectorAll('img')].fi
  t.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true,clientX:r.x+r.width/2,clientY:r.y+r.height/2,button:2})); await __sleep(600);
  const mi=()=>[...document.querySelectorAll('[role=menuitem]')]; mi().find(e=>/Download/.test(e.textContent)).click(); await __sleep(700);
  const o=mi().find(e=>q.test(e.textContent)); o.click(); return o.textContent.trim(); };
-// for(k=0..3) await __dlTile(k,/1K/)  -> then: bash scripts/get_stills.sh PROJECT m_a m_b m_c m_d
+// for(k=0..3) await __dlTile(k,/1K/)
 // video tiles by Flow's title (role=group aria-label)
 window.__dlGroup=async(label)=>{ const g=[...document.querySelectorAll('[role=group]')].find(g=>(g.getAttribute('aria-label')||'').startsWith(label)&&!/Failed|%/.test(g.innerText));
  g.scrollIntoView({block:'center'}); await __sleep(400); const v=g.querySelector('video,img')||g; const r=v.getBoundingClientRect();
@@ -99,11 +99,11 @@ window.__dlGroup=async(label)=>{ const g=[...document.querySelectorAll('[role=gr
  const mi=()=>[...document.querySelectorAll('[role=menuitem]')]; mi().find(e=>/Download/.test(e.textContent)).click(); await __sleep(700);
  mi().find(e=>/1080p/.test(e.textContent)).click(); return 'ok'; };
 ```
-**One video at a time:** run `await __dlGroup('<title>')`, then `bash scripts/get_clip.sh PROJECT C1`. That waits for the 1080p upscale and moves the file. Then do the next clip.
+**One video at a time:** run `await __dlGroup('<title>')`, wait until the 1080p file is in the download folder, then do the next clip.
 
 ## Prompt patterns that worked
-- **Sophia talking clip:**
-  > Sophia, the woman in the start frame - keep her face, hair, <outfit> and the <set> exactly as in the start frame, identity locked. <shot + performance>. Static camera. Female voice, mid-30s, warm, clear and confident, neutral West-Coast American accent, crisp and well-paced, no long pauses. She says exactly, word for word: "<LINE>" Audio: only her voice and soft room tone, no music. No subtitles, no captions, no text anywhere in the frame.
+- **Talking clip:**
+  > The person in the start frame - keep the face, hair, <outfit> and the <set> exactly as in the start frame. <shot + performance>. Static camera. <voice: age, tone, accent, pace>. They say exactly, word for word: "<LINE>" Audio: only the voice and soft room tone, no music. No subtitles, no captions, no text anywhere in the frame.
 - **B-roll:**
   > Keep <subject/set> exactly as in the start frame. <one simple action>. Static camera / gentle push-in, cinematic, photorealistic. Audio: <ambience>. No subtitles, no readable text.
 - **Start-frame stills (image mode):** ingredients are the face reference + a **face-free crop** of the outfit reference + a passing room still.
